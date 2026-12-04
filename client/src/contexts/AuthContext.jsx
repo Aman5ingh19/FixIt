@@ -117,7 +117,7 @@ export function AuthProvider({ children }) {
     setIsGuest(true);
     localStorage.setItem('isGuest', 'true');
     localStorage.removeItem('accessToken');
-    toast('Browsing in Guest Mode', { icon: '👀' });
+    toast('Browsing in Guest Mode', { id: 'guest-mode-toast', icon: '👀' });
     navigate('/');
   }, [navigate]);
 

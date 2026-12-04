@@ -115,28 +115,28 @@ export default function FixItAIChatWindow({
         w-[calc(100vw-2rem)] sm:w-[410px] md:w-[430px]
         h-[min(80vh,620px)]
         bg-surface-50 dark:bg-[#0f1624]
-        border border-surface-200 dark:border-surface-300
+        border border-surface-200 dark:border-slate-700/80
         rounded-3xl shadow-2xl
         flex flex-col overflow-hidden
         animate-scale-in
       "
     >
       {/* Header */}
-      <header className="px-4 py-3 bg-gradient-to-r from-primary-700 via-primary-600 to-surface-900 text-white flex items-center justify-between gap-2 shrink-0">
+      <header className="px-4 py-3 bg-gradient-to-r from-primary-800 via-primary-700 to-primary-950 text-white border-b border-primary-600/30 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
             <Sparkles className="w-4.5 h-4.5 text-amber-300" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <h2 className="text-sm font-extrabold tracking-tight truncate">
+              <h2 className="text-sm font-extrabold tracking-tight text-white truncate">
                 FixIt AI – Ask Anything
               </h2>
               <span className="text-[9.5px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-white/20 text-white shrink-0">
                 {roleUi.badge}
               </span>
             </div>
-            <p className="text-[11px] text-white/80 truncate">
+            <p className="text-[11px] text-white/90 truncate">
               {roleUi.subtitle}
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function FixItAIChatWindow({
               disabled={loading || historyLoading}
               title="Clear conversation"
               aria-label="Clear conversation"
-              className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer disabled:opacity-40"
+              className="p-1.5 rounded-xl bg-white/10 text-white/90 hover:text-white hover:bg-white/20 transition-colors cursor-pointer disabled:opacity-40"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -160,7 +160,7 @@ export default function FixItAIChatWindow({
             onClick={onMinimize}
             title="Minimize assistant"
             aria-label="Minimize assistant"
-            className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl bg-white/10 text-white/90 hover:text-white hover:bg-white/20 transition-colors cursor-pointer"
           >
             <Minimize2 className="w-4 h-4" />
           </button>
@@ -169,7 +169,7 @@ export default function FixItAIChatWindow({
             onClick={onClose}
             title="Close assistant"
             aria-label="Close assistant"
-            className="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl bg-white/10 text-white/90 hover:text-white hover:bg-white/20 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -197,14 +197,14 @@ export default function FixItAIChatWindow({
           </div>
         ) : messages.length === 0 ? (
           <div className="space-y-3 py-2">
-            <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1a2234] border border-surface-200 dark:border-surface-300 space-y-2 shadow-2xs">
+            <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1a2234] border border-surface-200 dark:border-slate-700/80 space-y-2 shadow-2xs">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-primary-600 dark:text-primary-400" />
-                <p className="text-xs font-bold text-surface-900">
+                <p className="text-xs font-bold text-surface-900 dark:text-slate-100">
                   Hi! I am FixIt AI. How can I help today?
                 </p>
               </div>
-              <p className="text-[11.5px] text-surface-600 leading-relaxed">
+              <p className="text-[11.5px] text-surface-600 dark:text-slate-300 leading-relaxed">
                 {roleUi.welcome}
               </p>
             </div>
@@ -227,7 +227,7 @@ export default function FixItAIChatWindow({
 
         {/* Guest Auth CTA */}
         {requiresAuth && !isAuthenticated && (
-          <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2 animate-fade-in">
+          <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-700/80 space-y-2 animate-fade-in">
             <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300">
               <Lock className="w-3.5 h-3.5 shrink-0" />
               <span>Sign in required for bookings &amp; account actions</span>
@@ -243,7 +243,7 @@ export default function FixItAIChatWindow({
               <Link
                 to="/register"
                 onClick={onMinimize}
-                className="flex-1 text-center py-1.5 px-3 rounded-xl bg-white dark:bg-surface-200 border border-surface-300 text-surface-800 text-xs font-bold hover:bg-surface-100 transition-colors"
+                className="flex-1 text-center py-1.5 px-3 rounded-xl bg-white dark:bg-[#1e293b] border border-surface-300 dark:border-slate-600 text-surface-800 dark:text-slate-100 text-xs font-bold hover:bg-surface-100 dark:hover:bg-slate-700 transition-colors"
               >
                 Create Account
               </Link>
@@ -253,7 +253,7 @@ export default function FixItAIChatWindow({
 
         {/* Error & Retry State */}
         {error && (
-          <div className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 flex items-center justify-between gap-2 text-xs text-rose-700 dark:text-rose-300 animate-fade-in">
+          <div className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-700/80 flex items-center justify-between gap-2 text-xs text-rose-700 dark:text-rose-300 animate-fade-in">
             <div className="flex items-center gap-2 min-w-0">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span className="truncate">{error}</span>
@@ -276,13 +276,13 @@ export default function FixItAIChatWindow({
 
       {/* Suggested Prompts */}
       {suggestedPrompts?.length > 0 && !loading && (
-        <div className="px-3.5 py-2.5 border-t border-surface-200/70 dark:border-surface-300/60 bg-white/80 dark:bg-[#131b2b] flex flex-wrap items-center gap-1.5 max-h-28 overflow-y-auto shrink-0">
+        <div className="px-3.5 py-2.5 border-t border-surface-200/70 dark:border-slate-700/70 bg-white/80 dark:bg-[#131b2b] flex flex-wrap items-center gap-1.5 max-h-28 overflow-y-auto shrink-0">
           {suggestedPrompts.map((prompt) => (
             <button
               key={prompt}
               type="button"
               onClick={() => onSendMessage(prompt)}
-              className="max-w-full px-2.5 py-1 rounded-full bg-surface-50 dark:bg-surface-200 hover:bg-primary-50 dark:hover:bg-primary-950/50 border border-surface-300 dark:border-surface-300 hover:border-primary-400 text-[11px] font-medium text-surface-800 dark:text-surface-700 hover:text-primary-700 dark:hover:text-primary-300 text-left leading-snug whitespace-normal break-words transition-colors cursor-pointer"
+              className="max-w-full px-2.5 py-1 rounded-full bg-surface-50 dark:bg-[#1e293b] hover:bg-primary-50 dark:hover:bg-primary-900/50 border border-surface-300 dark:border-slate-600 hover:border-primary-400 text-[11px] font-medium text-surface-800 dark:text-slate-100 hover:text-primary-700 dark:hover:text-primary-300 text-left leading-snug whitespace-normal break-words transition-colors cursor-pointer"
             >
               {prompt}
             </button>
@@ -292,9 +292,9 @@ export default function FixItAIChatWindow({
 
       {/* Optional Photo Attachments Strip */}
       {attachments?.length > 0 && (
-        <div className="px-3.5 py-1.5 border-t border-surface-200 dark:border-surface-300 bg-white dark:bg-[#131b2b] flex items-center gap-2 overflow-x-auto shrink-0">
+        <div className="px-3.5 py-1.5 border-t border-surface-200 dark:border-slate-700/70 bg-white dark:bg-[#131b2b] flex items-center gap-2 overflow-x-auto shrink-0">
           {attachments.map((att, idx) => (
-            <div key={idx} className="relative w-10 h-10 rounded-lg overflow-hidden border border-surface-300 shrink-0">
+            <div key={idx} className="relative w-10 h-10 rounded-lg overflow-hidden border border-surface-300 dark:border-slate-600 shrink-0">
               <img src={att.imageUrl} alt="Attachment" className="w-full h-full object-cover" />
               <button
                 type="button"
@@ -312,7 +312,7 @@ export default function FixItAIChatWindow({
       {/* Composer */}
       <form
         onSubmit={handleSubmit}
-        className="p-3 border-t border-surface-200 dark:border-surface-300 bg-white dark:bg-[#111827] flex items-end gap-2 shrink-0"
+        className="p-3 border-t border-surface-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] flex items-end gap-2 shrink-0"
       >
         {isCustomer && (
           <>
@@ -330,7 +330,7 @@ export default function FixItAIChatWindow({
               disabled={uploadingImage || loading || (attachments?.length || 0) >= 5}
               title="Attach issue photo (optional)"
               aria-label="Attach issue photo"
-              className="p-2.5 rounded-xl bg-surface-100 dark:bg-surface-200 hover:bg-surface-200 dark:hover:bg-surface-300 text-surface-600 transition-colors shrink-0 cursor-pointer disabled:opacity-40"
+              className="p-2.5 rounded-xl bg-surface-100 dark:bg-[#1e293b] hover:bg-surface-200 dark:hover:bg-slate-700 border border-surface-200 dark:border-slate-600 text-surface-600 dark:text-slate-200 transition-colors shrink-0 cursor-pointer disabled:opacity-40"
             >
               <ImagePlus className={`w-4 h-4 ${uploadingImage ? 'animate-pulse text-primary-600' : ''}`} />
             </button>
@@ -338,7 +338,7 @@ export default function FixItAIChatWindow({
         )}
 
         <textarea
-          rows={1}
+          rows={2}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -346,11 +346,11 @@ export default function FixItAIChatWindow({
           disabled={loading}
           maxLength={2000}
           className="
-            flex-1 resize-none rounded-xl border border-surface-200 dark:border-surface-300
-            bg-surface-50 dark:bg-surface-200 px-3 py-2.5
-            text-xs sm:text-sm text-surface-900 placeholder:text-surface-400
+            flex-1 resize-none rounded-xl border border-surface-300 dark:border-slate-600
+            bg-surface-50 dark:bg-[#172033] px-3 py-2
+            text-xs sm:text-sm leading-snug text-surface-900 dark:text-slate-100 placeholder:text-surface-500 dark:placeholder:text-slate-400
             focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500
-            max-h-24
+            max-h-28
           "
         />
 
@@ -360,7 +360,8 @@ export default function FixItAIChatWindow({
           aria-label="Send message"
           className="
             p-2.5 rounded-xl bg-primary-600 hover:bg-primary-700
-            disabled:opacity-40 disabled:cursor-not-allowed
+            disabled:bg-surface-200 dark:disabled:bg-[#1e293b] disabled:text-surface-400 dark:disabled:text-slate-300
+            disabled:border disabled:border-surface-300 dark:disabled:border-slate-600 disabled:cursor-not-allowed
             text-white transition-colors shrink-0 cursor-pointer shadow-xs
           "
         >

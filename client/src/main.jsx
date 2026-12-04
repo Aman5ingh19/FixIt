@@ -16,10 +16,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <SocketProvider>
             <App />
             <Toaster
-              position="bottom-right"
+              position="bottom-left"
               containerStyle={{
                 bottom: 24,
-                right: 24,
+                left: 24,
               }}
               toastOptions={{
                 duration: 2500,

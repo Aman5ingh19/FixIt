@@ -14,6 +14,19 @@ const TOOL_LABELS = {
   cancel_service_request: 'Request Cancellation',
   get_payment_history: 'Checked Payment History',
   get_payment_status: 'Checked Payment Status',
+  get_technician_profile: 'Loaded Technician Profile',
+  get_available_jobs: 'Checked Available Jobs',
+  get_my_jobs: 'Loaded Technician Jobs',
+  update_technician_availability: 'Availability Switch',
+  respond_to_job_request: 'Job Offer Decision',
+  update_job_status: 'Job Status Update',
+  admin_get_platform_stats: 'Loaded Platform Stats',
+  admin_list_requests: 'Listed Platform Requests',
+  admin_list_technicians: 'Listed Technicians',
+  admin_get_payments: 'Loaded Platform Payments',
+  admin_get_activity_logs: 'Loaded Audit Logs',
+  admin_verify_technician: 'Technician KYC Update',
+  admin_update_request_status: 'Request Status Transition',
 };
 
 export default function FixItAIToolStatus({ tools = [] }) {

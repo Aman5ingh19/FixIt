@@ -17,10 +17,10 @@ export default function FixItAIButton({
         group flex items-center gap-2.5
         px-4 py-3 sm:px-5 sm:py-3.5
         rounded-full
-        bg-gradient-to-r from-primary-600 via-primary-700 to-surface-900
-        hover:from-primary-500 hover:via-primary-600 hover:to-surface-800
+        bg-gradient-to-r from-primary-700 via-primary-800 to-primary-950
+        hover:from-primary-600 hover:via-primary-700 hover:to-primary-900
         text-white shadow-xl hover:shadow-2xl
-        border border-white/20
+        border border-white/20 dark:border-primary-500/40
         transition-all duration-200 ease-out
         hover:-translate-y-0.5 active:scale-95
         cursor-pointer
@@ -48,7 +48,7 @@ export default function FixItAIButton({
         <span className="block text-xs sm:text-sm font-bold tracking-tight whitespace-nowrap">
           FixIt AI – Ask Anything
         </span>
-        <span className="hidden sm:block text-[10px] text-white/80 font-medium whitespace-nowrap">
+        <span className="hidden sm:block text-[10px] text-white/90 font-medium whitespace-nowrap">
           {isMinimized
             ? hasPendingConfirmation
               ? 'Action awaiting confirmation'
