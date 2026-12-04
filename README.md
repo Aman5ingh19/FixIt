@@ -10,9 +10,10 @@
 [![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-Event_Stream-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)](https://kafka.apache.org/)
 [![n8n](https://img.shields.io/badge/n8n-Workflow_Automation-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](https://n8n.io/)
 [![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Aman5ingh19/FixIt/actions)
+[![Gemini AI](https://img.shields.io/badge/Agentic_AI-Gemini_%7C_Groq_%7C_OpenRouter-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://aistudio.google.com/)
 
 <p align="center">
-  <strong>An Enterprise Distributed Full-Stack Service Booking & Repair Network</strong> with Real-Time WebSockets, Razorpay Payments, RabbitMQ Task Queues with DLQ, Apache Kafka Event Streaming, n8n Automation Workflows, Docker & Kubernetes Orchestration, and Automated GitHub Actions CI/CD.
+  <strong>An Enterprise Distributed Full-Stack Service Booking & Repair Network</strong> featuring an embedded <strong>FixIt AI – Ask Anything</strong> multi-provider Agentic AI Assistant (Gemini, Groq, OpenRouter), Real-Time WebSockets, Razorpay Payments, RabbitMQ Task Queues with DLQ, Apache Kafka Event Streaming, n8n Automation Workflows, Docker & Kubernetes Orchestration, and Automated GitHub Actions CI/CD.
 </p>
 
 🌐 **Live Demo:** [https://fix-it-nu-sable.vercel.app](https://fix-it-nu-sable.vercel.app) &nbsp;|&nbsp; 🖥️ **Backend API:** [https://fixit-dk08.onrender.com](https://fixit-dk08.onrender.com)
@@ -23,6 +24,7 @@
 
 ## 💡 Engineering Highlights (Why FixIt Stands Out)
 
+- 🤖 **FixIt AI – Ask Anything (Multi-Provider Agentic AI Assistant):** Native Function Calling assistant available across **Customer**, **Technician**, **Admin**, and **Guest** experiences with automatic key rotation & failover (**Google Gemini `gemini-3.5-flash-lite`** → **Groq `openai/gpt-oss-20b`** → **OpenRouter `openrouter/free`** → offline catalog fallback), Zod-validated tools, Redis rate limiting, PostgreSQL persistence (`AiConversation`/`AiMessage`), and mandatory two-phase confirmation cards before state mutations.
 - 🛡️ **Role-Based Access Control (RBAC):** Strict multi-tenant security separating Customer, Certified Technician, and Super Admin domains with granular route guards.
 - ⚡ **Real-Time WebSocket Engine:** Bidirectional Socket.IO architecture for instant job dispatch, live customer-technician chat, and real-time review alerts.
 - 💬 **24/7 Help & Support Center + Raise-a-Ticket System:** Built-in multimodal support hub with instant emergency hotline, email desk, live WhatsApp chat integration, interactive FAQ accordion, and direct ticket creation.
@@ -74,6 +76,7 @@
 | :--- | :--- | :--- |
 | **Frontend Framework** | React 18, Vite 5, TailwindCSS | High-performance SPA with custom theme tokens, compact responsive layouts & drawer navigation |
 | **Backend REST API** | Node.js 20+, Express.js | Modular Controller-Service-Repository clean architecture with input validation & audit logging |
+| **Agentic AI Engine** | **Gemini, Groq & OpenRouter** | Native Function Calling (`gemini-3.5-flash-lite` → `openai/gpt-oss-20b` → `openrouter/free`), multi-key rotation, Zod-validated role tools & PostgreSQL memory |
 | **Message Broker (Queues)**| **RabbitMQ 3 (Management + DLQ)** | Asynchronous background workers, email dispatch, notification push & dead-letter queue |
 | **Event Streaming** | **Apache Kafka 3.7 (KRaft)** | High-throughput distributed event streaming for order lifecycle & audit streams |
 | **Workflow Automation**| **n8n** | Event-driven automation workflows for alerts, escalations, CRM & invoice sync |
@@ -93,6 +96,7 @@
 ## ⚡ Key Features
 
 ### 👤 Customer Experience
+- **🤖 FixIt AI – Ask Anything**: Floating AI assistant for natural-language service & technician discovery, conversational 5-step booking with human confirmation cards, active request status/cancellation, and Razorpay payment guidance.
 - **5-Step Interactive Request Wizard**: Service selection, symptom checklist, multi-source image attachments (Device files, Live Camera, Image URL, Sample breakdown presets), and preferred scheduling.
 - **📸 10+ Sample Breakdown Presets**: One-click diagnostic test images for AC leaks, burnt sockets, clogged sinks, cracked screens, circuit trips, etc.
 - **Active Job Center**: Filter by `ALL`, `PENDING`, `ACCEPTED`, `COMPLETED` with realtime status updates.
@@ -105,6 +109,7 @@
 - **💬 Feedback Hub**: Quick feedback modal accessible from top navigation and sidebars.
 
 ### 🔧 Technician Workspace
+- **🤖 Technician AI Copilot**: Search available pending job offers matching your profile/city, inspect active & historical jobs, check KYC status & ratings, and toggle `ONLINE`/`OFFLINE` or accept/decline/complete jobs with confirmation cards.
 - **Smart Auto-Dispatch**: Direct job allocations for electrical, plumbing, HVAC, appliances, and electronics.
 - **Assigned Jobs Manager**: Accept or decline tickets, transition statuses (`Start Job` → `Mark Complete`), and coordinate live with customers.
 - **Earnings & Rating Dashboard**: Live tracking of completed jobs, total revenue (₹10,000+ stat metrics), and client reviews.
@@ -112,6 +117,7 @@
 - **Review Notifications**: Instant notification when a customer leaves a star review for a completed job.
 
 ### 🛡️ Super Admin Control Center & Operations
+- **🤖 Admin AI Operations Assistant**: Query live platform request & revenue KPIs, inspect pending technician KYC applications, search payments & audit activity logs, and approve/reject KYC or update request statuses via confirmation cards.
 - **KPI Metrics & Analytics**: Platform revenue analytics, active request volumes, and technician verification queue.
 - **Technician Verification**: Government ID & certificate inspection with one-click approve/reject actions.
 - **Global Ticket Management**: Oversee all service requests across cities, with **Inspect** button to view full request detail (including customer review, payment, technician, and timeline).
@@ -183,6 +189,21 @@ REDIS_URL="rediss://default:your_redis_token@your_instance.upstash.io:6379"
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
+
+# FixIt AI Assistant Multi-Provider Free-Tier Failover
+AI_PROVIDER_ORDER=gemini,groq,openrouter
+# 1. Google Gemini (https://aistudio.google.com/apikey)
+GEMINI_API_KEY=your_google_gemini_api_key
+GEMINI_API_KEYS=
+GEMINI_MODEL=gemini-3.5-flash-lite
+# 2. Groq Backup (https://console.groq.com/keys)
+GROQ_API_KEY=your_groq_api_key
+GROQ_API_KEYS=
+GROQ_MODEL=openai/gpt-oss-20b
+# 3. OpenRouter Backup (https://openrouter.ai/keys)
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_API_KEYS=
+OPENROUTER_MODEL=openrouter/free
 ```
 
 ### 4. Database Migration & Seeding
@@ -240,29 +261,33 @@ FixIt/
 │   ├── public/                 # Static assets & brand favicon
 │   ├── src/
 │   │   ├── components/         # Common UI (Button, Card, Modal, Badge, ThemeToggle)
+│   │   │   ├── ai/             # FixIt AI – Ask Anything floating popup, confirmation cards & tool pills
 │   │   │   ├── chat/           # Real-time Socket.IO ChatPanel
 │   │   │   ├── guards/         # ProtectedRoute & RoleGuard
 │   │   │   └── layouts/        # DashboardLayout, Sidebar, Topbar, AuthLayout
 │   │   ├── contexts/           # AuthContext, SocketContext, LanguageContext
 │   │   ├── pages/              # Customer, Technician, Admin, Auth, Landing, Shared
-│   │   └── services/           # Axios API clients (auth, request, review, technician, payment)
+│   │   └── services/           # Axios API clients (auth, request, review, technician, payment, ai)
 │   ├── Dockerfile              # Multi-stage production container build
 │   ├── nginx.conf              # Production Nginx reverse proxy with SPA rewrites
 │   └── package.json
 │
 ├── server/                     # Node.js + Express.js REST API
 │   ├── prisma/
-│   │   ├── schema.prisma       # Database schema (Users, Requests, TechProfiles, Reviews, Chats)
+│   │   ├── schema.prisma       # Database schema (Users, Requests, TechProfiles, Reviews, Chats, AiConversation/AiMessage)
 │   │   └── seed.js             # Initial database seeder
 │   ├── src/
 │   │   ├── config/             # DB, Redis, RabbitMQ (DLQ), Kafka (KRaft), Socket, Cloudinary
 │   │   ├── controllers/        # Auth, Request, Technician, Review, Notification, Upload
-│   │   ├── middleware/         # AuthGuard, RBAC, RateLimiter, Security, ErrorHandler
+│   │   ├── middleware/         # AuthGuard, RBAC, RateLimiter (aiLimiter), Security, ErrorHandler
+│   │   ├── modules/
+│   │   │   └── ai/             # Agentic AI orchestration (ai.agent, ai.tools, ai.prompts, ai.service, ai.validation, ai.routes)
 │   │   ├── repositories/       # Prisma query abstraction layer
 │   │   ├── routes/             # Express API routes
 │   │   ├── services/           # Business logic, Matching, Kafka & RabbitMQ publishers
 │   │   ├── workers/            # RabbitMQ async workers (Notifications, Emails, Webhooks, Analytics)
 │   │   └── validators/         # Zod request validation schemas
+│   ├── tests/                  # Jest unit & Supertest integration tests (AI agent, tools, service & RBAC routes)
 │   ├── Dockerfile              # Multi-stage Node.js Alpine container with non-root security
 │   └── package.json
 │
@@ -350,10 +375,15 @@ docker system prune -a --volumes -f
 
 ### 🔧 Technician Workflows (`/api/technicians`)
 - `GET  /api/technicians/profile` — Fetch technician stats, rating & earnings
-- `GET  /api/technicians/assigned` — Fetch active assigned jobs
-- `GET  /api/technicians/available` — Fetch nearby open requests for acceptance
-- `POST /api/technicians/jobs/:id/accept` — Accept assigned repair ticket
-- `POST /api/technicians/jobs/:id/status` — Update job status (`IN_PROGRESS` / `COMPLETED`)
+- `GET  /api/technicians/jobs/assigned` — Fetch active assigned jobs
+- `GET  /api/technicians/requests/available` — Fetch pending requests matched to technician
+- `POST /api/technicians/requests/:id/accept` — Accept assigned repair ticket
+- `PATCH /api/technicians/jobs/:id/status` — Update job status (`IN_PROGRESS` / `COMPLETED`)
+
+### 🤖 FixIt AI Assistant (`/api/ai`)
+- `POST   /api/ai/chat` — Conversational AI turn & explicit human confirmation action (`GUEST`, `CUSTOMER`, `TECHNICIAN`, `ADMIN` with Redis rate limiting)
+- `GET    /api/ai/history` — Retrieve persisted AI conversation, messages & confirmation state (`CUSTOMER`, `TECHNICIAN`, `ADMIN`)
+- `DELETE /api/ai/history` — Clear persisted conversation history for the authenticated user
 
 ### ⭐ Reviews (`/api/reviews`)
 - `POST /api/reviews` — Customer: submit star rating + comment for a completed request
@@ -459,8 +489,22 @@ When you are ready to accept real money in production:
 - Deployed as a **Web Service** from the `server/` directory.
 - Build command: `npm install && npx prisma generate`
 - Start command: `node src/server.js`
-- Environment variables set directly in Render Dashboard (DATABASE_URL, JWT secrets, Razorpay keys, Cloudinary, Redis).
+- Environment variables set directly in Render Dashboard (`DATABASE_URL`, JWT secrets, Razorpay keys, Cloudinary, Redis, and AI provider keys: `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`).
 - Server **auto-runs Prisma migrations and seeds demo data** on first startup if the database is empty.
+
+---
+
+## 🧪 Verification & Testing
+
+```bash
+# Backend unit & integration tests (AI agent failover, RBAC tools, persistence & routes)
+cd server
+npm test
+
+# Frontend production bundle verification
+cd client
+npm run build
+```
 
 ---
 
@@ -468,6 +512,7 @@ When you are ready to accept real money in production:
 
 | Technology | Role in FixIt Platform |
 | :--- | :--- |
+| 🤖 **FixIt AI (Gemini + Groq + OpenRouter)** | Embedded floating Agentic AI Assistant with native Function Calling, automatic key/provider failover, Zod tool validation, PostgreSQL chat history, and confirmation cards across Customer, Technician, and Admin portals. |
 | 🐳 **Docker & Compose** | One-command local orchestration (`docker compose up -d`) running all 5 microservices without manual system installs. |
 | 🐇 **RabbitMQ + DLQ** | Asynchronous background workers for non-blocking email dispatch, live Socket.IO push alerts, and Dead Letter Queue retry failure isolation. |
 | ⚡ **Apache Kafka (KRaft)** | High-throughput distributed event streaming for service request lifecycle, payment verifications, and audit telemetry streams. |

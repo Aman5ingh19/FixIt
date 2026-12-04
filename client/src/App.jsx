@@ -42,6 +42,7 @@ const HowToUsePage = lazy(() => import('./pages/shared/HowToUsePage'));
 const SettingsPage = lazy(() => import('./pages/shared/SettingsPage'));
 
 import { AuthRequiredModal } from './components/common';
+import { FixItAIAssistant } from './components/ai';
 
 function AppRoutes() {
   const { isAuthenticated, user, isGuest } = useAuth();
@@ -118,6 +119,7 @@ function AppRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
+      <FixItAIAssistant />
     </>
   );
 }

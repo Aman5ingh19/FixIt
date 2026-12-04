@@ -73,6 +73,55 @@ const config = {
   cors: {
     origins: (process.env.CORS_ORIGINS || 'http://localhost:5173').split(','),
   },
+
+  gemini: {
+    apiKey: (process.env.GEMINI_API_KEY || '').trim(),
+    model: (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim(),
+    timeoutMs: parseInt(process.env.GEMINI_TIMEOUT_MS, 10) || 20000,
+    maxToolIterations: parseInt(process.env.AI_MAX_TOOL_ITERATIONS, 10) || 6,
+    rateLimitWindowMs: parseInt(process.env.AI_RATE_LIMIT_WINDOW_MS, 10) || 60 * 1000,
+    rateLimitMaxCustomer: parseInt(process.env.AI_RATE_LIMIT_MAX_CUSTOMER, 10) || 20,
+    rateLimitMaxGuest: parseInt(process.env.AI_RATE_LIMIT_MAX_GUEST, 10) || 8,
+  },
 };
+
+const parseCsvList = (...values) => [
+  ...new Set(
+    values
+      .flatMap((val) => String(val || '').split(','))
+      .map((item) => item.trim())
+      .filter(Boolean)
+  ),
+];
+
+config.ai = {
+  providerOrder: parseCsvList(process.env.AI_PROVIDER_ORDER || 'gemini,groq,openrouter').map((p) =>
+    p.toLowerCase()
+  ),
+  timeoutMs: parseInt(process.env.AI_TIMEOUT_MS || process.env.GEMINI_TIMEOUT_MS, 10) || 20000,
+  cooldownMs: parseInt(process.env.AI_KEY_COOLDOWN_MS, 10) || 60000,
+  maxToolIterations: parseInt(process.env.AI_MAX_TOOL_ITERATIONS, 10) || 6,
+  rateLimitWindowMs: parseInt(process.env.AI_RATE_LIMIT_WINDOW_MS, 10) || 60 * 1000,
+  rateLimitMaxCustomer: parseInt(process.env.AI_RATE_LIMIT_MAX_CUSTOMER, 10) || 20,
+  rateLimitMaxGuest: parseInt(process.env.AI_RATE_LIMIT_MAX_GUEST, 10) || 8,
+  providers: {
+    gemini: {
+      apiKeys: parseCsvList(process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEYS),
+      model: (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim(),
+    },
+    groq: {
+      apiKeys: parseCsvList(process.env.GROQ_API_KEY, process.env.GROQ_API_KEYS),
+      model: (process.env.GROQ_MODEL || 'openai/gpt-oss-20b').trim(),
+    },
+    openrouter: {
+      apiKeys: parseCsvList(process.env.OPENROUTER_API_KEY, process.env.OPENROUTER_API_KEYS),
+      model: (process.env.OPENROUTER_MODEL || 'openrouter/free').trim(),
+      siteUrl: (process.env.OPENROUTER_SITE_URL || process.env.CLIENT_URL || 'http://localhost:5173').trim(),
+      appName: (process.env.OPENROUTER_APP_NAME || 'FixIt AI Assistant').trim(),
+    },
+  },
+};
+
+config.gemini.apiKeys = config.ai.providers.gemini.apiKeys;
 
 module.exports = config;

@@ -90,4 +90,17 @@ async function optionalAuth(req, res, next) {
   next();
 }
 
-module.exports = { authenticate, optionalAuth };
+/**
+ * Strict optional authentication — if an Authorization header is present, it MUST be valid;
+ * otherwise attaches req.user = null for guest access.
+ */
+async function optionalAuthStrict(req, res, next) {
+  const authHeader = req.headers.authorization;
+  if (authHeader) {
+    return authenticate(req, res, next);
+  }
+  req.user = null;
+  return next();
+}
+
+module.exports = { authenticate, optionalAuth, optionalAuthStrict };

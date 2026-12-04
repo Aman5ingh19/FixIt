@@ -8,6 +8,7 @@ const notificationRoutes = require('./notification.routes');
 const uploadRoutes = require('./upload.routes');
 const activityLogRoutes = require('./activityLog.routes');
 const paymentRoutes = require('./payment.routes');
+const aiRoutes = require('../modules/ai/ai.routes');
 
 const router = Router();
 
@@ -35,5 +36,6 @@ router.use('/notifications', notificationRoutes);
 router.use('/uploads', uploadRoutes);
 router.use('/activity-logs', activityLogRoutes);
 router.use('/payments', paymentRoutes);
+router.use('/ai', aiRoutes);
 
 module.exports = router;

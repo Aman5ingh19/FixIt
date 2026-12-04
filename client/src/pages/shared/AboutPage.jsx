@@ -25,6 +25,7 @@ import {
   Share2,
   CreditCard,
   Check,
+  Bot,
 } from 'lucide-react';
 import DashboardLayout from '../../components/layouts/DashboardLayout';
 import { Card, Badge, Button } from '../../components/common';
@@ -90,9 +91,10 @@ export default function AboutPage() {
       items: [
         { name: 'Node.js 20+', tag: 'Runtime', desc: 'Asynchronous event-driven JavaScript server environment.' },
         { name: 'Express.js', tag: 'REST API', desc: 'Robust middleware pipeline and modular controller routes.' },
+        { name: 'FixIt AI Engine', tag: 'Agentic AI', desc: 'Gemini, Groq & OpenRouter failover with native function calling.' },
         { name: 'Prisma ORM', tag: 'Database Layer', desc: 'Type-safe database modeling, transactions, and connection pooling.' },
-        { name: 'PostgreSQL (Neon)', tag: 'Cloud DB', desc: 'Serverless cloud relational database for persistent storage.' },
-        { name: 'Zod Validation', tag: 'Validation', desc: 'Strict runtime request body & query parameter schema validation.' },
+        { name: 'PostgreSQL (Neon)', tag: 'Cloud DB', desc: 'Serverless cloud relational database with AI chat persistence.' },
+        { name: 'Zod Validation', tag: 'Validation', desc: 'Strict runtime request, query & AI tool argument schemas.' },
       ],
     },
     {
@@ -278,6 +280,52 @@ export default function AboutPage() {
         </div>
       </div>
 
+      {/* ── FixIt AI – Ask Anything Showcase ── */}
+      <Card className="p-6 sm:p-7 rounded-3xl border border-primary-200 dark:border-primary-800/80 bg-gradient-to-br from-primary-50/70 via-white to-indigo-50/50 dark:from-primary-950/30 dark:via-surface-200 dark:to-indigo-950/20 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-primary-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <Bot className="w-5.5 h-5.5" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-lg sm:text-xl font-extrabold text-surface-900">
+                  FixIt AI – Ask Anything
+                </h2>
+                <Badge variant="info" size="sm">Agentic AI</Badge>
+              </div>
+              <p className="text-xs sm:text-sm text-surface-600 dark:text-surface-400 mt-0.5">
+                Multi-provider native Function Calling assistant powered by Google Gemini, Groq, and OpenRouter automatic key failover.
+              </p>
+            </div>
+          </div>
+          <span className="text-[11px] font-bold text-primary-700 dark:text-primary-300 bg-white dark:bg-surface-100 px-3 py-1 rounded-full border border-primary-200 dark:border-primary-800 shrink-0 self-start sm:self-center">
+            Two-Phase Confirmation &amp; RBAC
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div className="p-3.5 rounded-2xl bg-white/90 dark:bg-surface-100/80 border border-surface-200 dark:border-surface-300 space-y-1.5">
+            <h4 className="text-xs font-bold text-surface-900">Customer Copilot</h4>
+            <p className="text-[11.5px] text-surface-500 dark:text-surface-400 leading-relaxed">
+              Natural-language symptom matching, verified technician lookup, conversational 5-step booking, cancellations, and Razorpay status checks.
+            </p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-white/90 dark:bg-surface-100/80 border border-surface-200 dark:border-surface-300 space-y-1.5">
+            <h4 className="text-xs font-bold text-surface-900">Technician Assistant</h4>
+            <p className="text-[11.5px] text-surface-500 dark:text-surface-400 leading-relaxed">
+              Search pending available jobs, track assigned work &amp; ratings, switch ONLINE/OFFLINE availability, and accept or complete jobs after approval.
+            </p>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-white/90 dark:bg-surface-100/80 border border-surface-200 dark:border-surface-300 space-y-1.5">
+            <h4 className="text-xs font-bold text-surface-900">Admin Operations</h4>
+            <p className="text-[11.5px] text-surface-500 dark:text-surface-400 leading-relaxed">
+              Query live revenue &amp; request KPIs, review pending KYC profiles, inspect audit logs &amp; payments, and approve KYC or transitions safely.
+            </p>
+          </div>
+        </div>
+      </Card>
+
       {/* ── Technology Stack & Tools Section ── */}
       <div className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -404,7 +452,17 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Link to={user ? (user.role === 'TECHNICIAN' ? '/technician/dashboard' : '/customer/dashboard') : '/register'}>
+            <Link
+              to={
+                user
+                  ? user.role === 'ADMIN'
+                    ? '/admin/dashboard'
+                    : user.role === 'TECHNICIAN'
+                      ? '/technician/dashboard'
+                      : '/customer/dashboard'
+                  : '/register'
+              }
+            >
               <button
                 type="button"
                 className="inline-flex items-center justify-center px-6 py-2.5 rounded-2xl bg-white text-blue-950 dark:text-blue-950 font-black text-xs sm:text-sm hover:bg-blue-50 hover:shadow-lg transition-all shadow-md active:scale-95 cursor-pointer"
