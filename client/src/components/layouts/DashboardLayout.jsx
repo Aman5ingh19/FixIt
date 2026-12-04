@@ -32,7 +32,7 @@ export default function DashboardLayout({ children }) {
         style={{ minWidth: 0 }}
       >
         <Topbar onMenuClick={() => setSidebarOpen(true)} />
-        <main className="flex-1 p-3 sm:p-5 lg:p-7 xl:p-8 overflow-x-hidden">
+        <main className="flex-1 p-3 sm:p-5 lg:p-7 xl:p-8 pb-24 sm:pb-24 lg:pb-24 overflow-x-hidden">
           <div className="max-w-7xl mx-auto w-full">
             {children}
           </div>

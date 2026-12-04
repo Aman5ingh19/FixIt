@@ -764,7 +764,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="bg-white dark:bg-surface-100 border-t border-surface-200 dark:border-surface-300 py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+      <footer className="bg-white dark:bg-surface-100 border-t border-surface-200 dark:border-surface-300 pt-7 pb-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-5">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center shadow-xs">
@@ -775,7 +775,7 @@ export default function LandingPage() {
           <p className="text-xs text-surface-500 text-center">
             © {new Date().getFullYear()} FixIt Technologies. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 sm:gap-5 text-xs font-medium text-surface-600">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs font-medium text-surface-600">
             <a href="#services" className="hover:text-primary-600 transition-colors">Services</a>
             <Link to="/how-to-use" className="hover:text-primary-600 transition-colors">How to Use</Link>
             <Link to="/about" className="hover:text-primary-600 transition-colors">About FixIt</Link>
